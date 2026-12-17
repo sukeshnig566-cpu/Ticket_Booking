@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats</title>
+</head>
+<body>
+    <h1>Select your seats</h1>
+    <h2>{{ show.movie.title }}</h2>
+    <p>{{ show.theatre.name }}</p>
+    <p>Ticket Price: $ {{ show.ticket_price }}</p>
+    {% if error %}
+      <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="{% url 'select_seats' show.id %}">
+        {% csrf_token %}
+        <h3>SCREEN</h3>
+        <div class="seat-container">
+            {% for row in "ABCDE" %}
+               <div class="seat-row">
+                <span>{{ row }}</span>
+                {% for number in "1234567890" %}
+                <label>
+                    <input type="checkbox" name="seats" value="{{ row }} {{ forloop.counter }}">
+                    {{ row }}{{ forloop.counter }}.
+                </label>
+                {% endfor %}
+               </div>
+               {% endfor %}
+        </div>
+        <button type="submit">
+            Confirm Seats
+        </button>
+    </form>
+
+</body>
+</html>

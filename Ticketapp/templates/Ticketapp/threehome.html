@@ -1,0 +1,99 @@
+{% load static %} 
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie ticket booking</title>
+    <link rel="stylesheet" href="{% static 'Ticketapp/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+</head>
+<body>
+    <header>
+    <div class="navbar">
+           <div class="navbar-name">
+              <p class="name1">Ticket</p>
+              <p class="name2">Hub</p>
+           </div> 
+        
+        
+        
+    <div class="nav-bookings">
+       <a class="homes" href="{% url 'home' %}">Home</a>
+
+       {% if user.is_authenticated %}
+          <a class="mybookings" href="{% url 'my_bookings' %}">My Bookings</a>
+          <a class="logout" href="{% url 'logout' %}" class="logout-btn">Logout</a>
+       {% else %}
+          <a class="login" href="{% url 'login' %}">Login</a>
+          <a class="register" href="{% url 'register' %}" class="register-btn">Register</a>
+
+    {% endif %}
+    </div>
+
+        <div class="nav-search">
+            <select class="search-select">
+                <option>All</option>
+                <option>Movies</option>
+                <option>Plays</option>
+                <option>Events</option>
+                <option>Sports</option>
+                <option>Activities</option>
+
+
+            </select>
+            <input type="text" id="search" placeholder="Search for Movies, Events, Plays, Sports and Activities" class="search-input">
+            
+        </div>
+        <div class="select-cities">
+            <select class="search-city">
+                <option>Mumbai</option>
+                <option>Delhi</option>
+                <option>Kolkata</option>
+                <option>Navi-Mumbai</option>
+                <option>New Delhi</option>
+                <option>Pune</option>
+            </select>
+        </div>
+        <div class="Signin">
+             <button>Sign in</button>
+        </div>
+        <div class="threeline-icon">
+            <i class="fa-solid
+            fa-bars"></i>
+        </div>
+
+    </div>
+    </header>
+    
+
+    <!-- Hero section  -->
+    <section class="movies">
+        <h2>Now Showing</h2>
+        <div class="movie-container">
+           {% for movie in movies %}
+           <div class="movie-card">
+               {% if movie.poster %}
+               <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+               {% else %}
+               <div class="no-poster">No poster Available</div>
+               {% endif %}
+               <div class="movie-info">
+                   <h3>{{ movie.title }}</h3>
+                   <p>Genre: {{ movie.genre }}</p>
+                   <p>Language: {{ movie.language }}</p>
+                   <a class="btn" href="{% url 'movie_details' movie.id %}">View Details</a>
+               </div>
+           </div>
+           {% empty %}
+            <p>No movies available yet</p>
+            {% endfor %}
+        </div>
+    </section>
+    <footer>
+        <p>2026 MOVIEZONE .All rights reserved </p>
+        
+    </footer>
+</body>
+</html>

@@ -1,0 +1,217 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TicketHub - Movie Booking</title>
+
+    <link rel="stylesheet" href="{% static 'Ticketapp/css/style1.css' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+
+        <div class="navbar-name">
+            <p class="name1">Ticket</p>
+            <p class="name2">Hub</p>
+        </div>
+
+        <div class="nav-search">
+
+            <select class="search-select" id="searchCategory">
+                <option value="all">All</option>
+                <option value="movies">Movies</option>
+                <option value="plays">Plays</option>
+                <option value="events">Events</option>
+                <option value="sports">Sports</option>
+                <option value="activities">Activities</option>
+            </select>
+
+            <input type="text" id="search"
+            placeholder="Search for Movies, Events, Plays, Sports and Activities"
+            class="search-input">
+
+        </div>
+
+        <div class="select-cities">
+            <select class="search-city">
+                <option>Mumbai</option>
+                <option>Delhi</option>
+                <option>Kolkata</option>
+                <option>Navi-Mumbai</option>
+                <option>New Delhi</option>
+                <option>Pune</option>
+            </select>
+        </div>
+
+        <div class="Signin">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'my_bookings' %}">My Bookings</a>
+                <a href="{% url 'logout' %}">Logout</a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Sign in</a>
+                <a href="{% url 'register' %}">Register</a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="threeline-icon">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- BANNER SECTION -->
+<!-- 
+<section class="banner-section">
+
+    <div class="banner-container">
+
+        <div class="banner-track" id="bannerTrack">
+
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/eetha.webp' %}" alt="Eetha">
+            </div>
+
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/ramayana-.jpg' %}" alt="Ramayana">
+            </div>
+
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/gunmaster.jpg' %}" alt="Gunmaster">
+            </div>
+
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/Yeh-Prem-Mol-Liya.webp' %}" alt="Yeh Prem Mol Liya">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="banner-dots" id="bannerDots">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</section> -->
+
+<section class="banner-section">
+
+    <div class="banner-container">
+
+        <div class="banner-track" id="bannerTrack">
+
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/eetha.webp' %}" alt="Eetha">
+            </div>
+
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/ramayana-.jpg' %}" alt="Ramayana">
+            </div>
+
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/gunmaster.jpg' %}" alt="Gunmaster">
+            </div>
+
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/Yeh-Prem-Mol-Liya.webp' %}" alt="Yeh Prem Mol Liya">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="banner-dots" id="bannerDots">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</section>
+
+
+<!-- MOVIES SECTION -->
+
+<section class="movies-section">
+
+    <h2>Recommended Movies</h2>
+
+    <div class="moviescontainers" id="moviesContainer">
+
+        {% for movie in movies %}
+
+        <div class="movie"
+        data-search="{{ movie.title|lower }} {{ movie.genre|lower }} {{ movie.language|lower }}">
+
+            <a href="{% url 'movie_details' movie.id %}">
+
+                {% if movie.poster %}
+                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                {% else %}
+                    <div class="no-poster">No Poster Available</div>
+                {% endif %}
+
+            </a>
+
+            <div class="movie-info">
+
+                <h3>{{ movie.title }}</h3>
+
+                <p>Genre: {{ movie.genre }}</p>
+
+                <p>Language: {{ movie.language }}</p>
+
+                <a href="{% url 'movie_details' movie.id %}">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+            <p>No movies available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <p id="noResults" style="display:none;">
+        No movies found.
+    </p>
+
+</section>
+
+
+<footer>
+    <p>2026 TicketHub. All rights reserved.</p>
+</footer>
+
+
+<!-- JAVASCRIPT FILES -->
+
+<script src="{% static 'Ticketapp/js/script1.js' %}"></script>
+<script src="{% static 'Ticketapp/js/search.js' %}"></script>
+
+</body>
+</html>

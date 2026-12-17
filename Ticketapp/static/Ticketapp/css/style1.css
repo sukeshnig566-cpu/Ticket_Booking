@@ -1,0 +1,664 @@
+/* .navbar {
+    display: flex;
+    height: 40px;
+    position: default;
+    align-items: center;
+    
+}
+.navbar-name{
+    display: flex;
+    padding-left: 100px;
+    
+}
+.name1{
+    color: black;
+    font-size: 30px;
+    height: 30px;
+}
+.name2{
+    color: rgb(222, 41, 41);
+    font-size: 30px;
+
+}
+.nav-search{
+    padding-left: 5%;
+    display: flex;
+    font-size: 25px;
+}
+
+.search-select{
+    display: flex;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+.search-input{
+    width: 600px;
+    height: 30px;
+    font-size: 15px;
+    padding-left: 10px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.threeline-icon i{
+    font-size: 25px;
+    color: black;
+    display: inline-block;
+    margin: 10px;
+}
+.select-cities{
+    padding-left: 100px;
+    font-size: 80px;
+    display: flex;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;   
+    height: 30px;
+}
+.search-city{
+    font-size: 17px;
+    width: 90px;
+    text-box: none;
+}
+.Signin{
+    padding-left: 50px;
+}
+.Signin button{
+   font-size: 20px; 
+}
+.hero h1{
+    font-size:43px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+.hero-content p{
+    color: #ccc;
+    margin-bottom: 15px;
+} */
+
+
+/* banner */
+
+/* .banner-section{
+    background-repeat: no-repeat;
+}
+.banner-container{
+    background-repeat: no-repeat;
+}
+.banner-track{
+   display: flex;
+   gap: 20px;
+   background-repeat: no-repeat;
+
+   
+   /* justify-content: center; */
+/* 
+.banner-slide{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-repeat: no-repeat;
+
+}
+.banner-slide img{
+    justify-self: center;
+    align-items: center;
+    display: flex;
+    width: 1050px;
+    height: 550px;
+    object-fit: cover;
+    gap: 15px;
+    padding-top: 10px;
+    padding-left: 250px;
+    padding-right: 60px;
+    background-repeat: no-repeat;
+    
+}
+.poster{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.banner-dots{
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 15px;
+}
+.banner-dots span{
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #bbb;
+    cursor: pointer;
+}
+.banner-dots span.active{
+    background: #f84464;
+    width: 23px;
+    border-radius: 10px;
+}  */
+
+/* poster */
+/* 
+.movie{
+    flex: 0 0 150px;
+    height: 450px;
+    width: 150px;
+}
+.movie-img{
+    width: 150px;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+}
+.movie1{
+    width: 150px;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+}
+
+.moviescontainers{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    height: 470px;
+    overflow-x: auto;
+    justify-content: space-around;
+    padding-top: 20px;
+    justify-self: center;
+}
+.movie1{
+    height: 470px;
+    width: 250px;
+    object-fit: cover;
+}
+.movie1 img{
+    height: 150px;
+    height: 470px;
+    object-fit: cover;
+}
+.movie{
+    height: 350px;
+    width: 200px;
+    object-fit: cover;
+}
+.movie img{
+    height: 350px;
+    width: 200px;
+    object-fit: cover;
+} */
+
+
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #222222;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+header {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 15px 5%;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+
+
+/* LOGO */
+
+.navbar-name {
+    display: flex;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.name1 {
+    color: #222222;
+}
+
+.name2 {
+    color: #e34d68;
+}
+
+/* nav-bookings */
+.nav-bookings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    padding: 18px 30px;
+    background: #111111;
+}
+
+/* Common link styling */
+.nav-bookings a {
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+/* Home and My Bookings */
+.nav-bookings .homes,
+.nav-bookings .mybookings {
+    padding: 8px 0;
+}
+
+.nav-bookings .homes:hover,
+.nav-bookings .mybookings:hover {
+    color: #e50914;
+}
+
+/* Underline animation */
+.nav-bookings .homes::after,
+.nav-bookings .mybookings::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #e50914;
+    transition: width 0.3s ease;
+}
+
+.nav-bookings .homes:hover::after,
+.nav-bookings .mybookings:hover::after {
+    width: 100%;
+}
+
+/* Login button
+/* SEARCH BAR */
+
+.nav-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 650px;
+    height: 45px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.search-select {
+    width: 75px;
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 0 10px;
+    background-color: #f7f7f7;
+    cursor: pointer;
+}
+
+.search-input {
+    width: 100%;
+    height: 100%;
+    padding: 10px 15px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+
+/* CITY SELECTOR */
+
+.select-cities select {
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+/* SIGN IN AND BOOKINGS */
+
+.Signin {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    white-space: nowrap;
+}
+
+.Signin a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 14px;
+}
+
+.Signin a:hover {
+    color: #e34d68;
+}
+
+
+/* MENU ICON */
+
+.threeline-icon {
+    font-size: 24px;
+    cursor: pointer;
+    color: #333333;
+}
+
+
+/* =========================
+   BANNER SECTION
+========================= */
+
+.banner-section {
+    width: 100%;
+    padding: 0 5%;
+    margin-top: 5px;
+}
+
+.banner-container {
+    /* width: 100%;
+    max-width: 1050px;
+    height: 500px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 5px; */
+
+    width: 100%;
+    max-width: 1050px;
+    height: 500px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.banner-track {
+    /* display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease-in-out; */
+
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease-in-out;
+}
+
+.banner-slide {
+    /* min-width: 100%;
+    height: 100%;
+    flex-shrink: 0; */
+
+    flex: 0 0 100%;
+    height: 100%;
+}
+
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+
+/* SLIDER DOTS */
+
+.banner-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.banner-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #bdbdbd;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.banner-dots span.active {
+    width: 22px;
+    border-radius: 10px;
+    background-color: #e34d68;
+}
+
+
+/* =========================
+   RECOMMENDED MOVIES
+========================= */
+
+.movies-section {
+    width: 100%;
+    padding: 25px 5%;
+    margin-top: 15px;
+}
+
+.movies-section h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #222222;
+}
+
+
+/* MOVIE CONTAINER */
+
+.moviescontainers {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    width: 100%;
+    overflow-x: auto;
+    padding: 5px 0 20px;
+}
+
+
+/* INDIVIDUAL MOVIE */
+
+.movie {
+    flex: 0 0 200px;
+    width: 200px;
+    min-width: 200px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.movie:hover {
+    transform: translateY(-5px);
+}
+
+
+/* MOVIE POSTER */
+
+.movie > a:first-child {
+    display: block;
+    text-decoration: none;
+}
+
+.movie img {
+    display: block;
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+
+/* WHEN POSTER IS NOT AVAILABLE */
+
+.no-poster {
+    width: 100%;
+    height: 310px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #eeeeee;
+    color: #777777;
+    font-size: 14px;
+    border-radius: 7px;
+}
+
+
+/* MOVIE INFORMATION */
+
+.movie-info {
+    padding: 12px 3px;
+}
+
+.movie-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #222222;
+}
+
+.movie-info p {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.movie-info a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 15px;
+    background-color: #e34d68;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.movie-info a:hover {
+    background-color: #c93450;
+}
+
+
+/* NO SEARCH RESULTS */
+
+#noResults {
+    text-align: center;
+    padding: 25px;
+    color: #777777;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    width: 100%;
+    padding: 20px 5%;
+    background-color: #ffffff;
+    color: #777777;
+    font-size: 13px;
+    border-top: 1px solid #eeeeee;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 15px 3%;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-search {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .banner-container {
+        height: 350px;
+    }
+
+    .movies-section {
+        padding: 20px 3%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar-name {
+        font-size: 23px;
+    }
+
+    .select-cities select {
+        max-width: 95px;
+    }
+
+    .Signin {
+        gap: 8px;
+    }
+
+    .Signin a {
+        font-size: 12px;
+    }
+
+    .banner-section {
+        padding: 0 3%;
+    }
+
+    .banner-container {
+        height: 220px;
+    }
+
+    .movies-section h2 {
+        font-size: 20px;
+    }
+
+    .movie {
+        flex-basis: 155px;
+        min-width: 155px;
+        width: 155px;
+    }
+
+    .movie img,
+    .no-poster {
+        height: 240px;
+    }
+
+}

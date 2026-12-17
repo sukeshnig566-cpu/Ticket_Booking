@@ -1,0 +1,14 @@
+<h1>My Bookings</h1>
+{% for booking in bookings %}
+<div class="booking-card">
+    <h2>{{ booking.show.movie.title }}</h2>
+    <p>{{ booking.show.theatre.name }}</p>
+    <p>Date:{{ booking.show.show_date }}</p>
+    <p>Time:{{ booking.show.show_time }}</p>
+    <p>Seats: {{ booking.selected_seats }}</p>
+    <p>Total: {{ booking.total_price }}</p>
+
+</div>
+{% empty %}
+<p>You have'nt booked any tickets yet.</p>
+{% endfor %}

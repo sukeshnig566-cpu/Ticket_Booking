@@ -1,0 +1,95 @@
+{% load static %}
+<!-- <link rel="stylesheet" href="{% static 'Ticketapp/css/style.css' %}"> -->
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
+
+<header>
+    <div class="navbar">
+        <div class="navbar-name">
+           <p class="name1">Ticket</p>
+           <p class="name2">Hub</p>
+        </div>
+
+        <div class="nav-search">
+            <select class="search-select">
+                <option>All</option>
+                <option>Movies</option>
+                <option>Plays</option>
+                <option>Events</option>
+                <option>Sports</option>
+                <option>Activities</option>
+
+
+            </select>
+            <input type="text" id="search" placeholder="Search for Movies, Events, Plays, Sports and Activities" class="search-input">
+            
+        </div>
+
+        <div class="select-cities">
+            <select class="search-city">
+                <option>Mumbai</option>
+                <option>Delhi</option>
+                <option>Kolkata</option>
+                <option>Navi-Mumbai</option>
+                <option>New Delhi</option>
+                <option>Pune</option>
+            </select>
+        </div>
+        <div class="Signin">
+             <button>Sign in</button>
+        </div>
+        <div class="threeline-icon">
+            <i class="fa-solid
+            fa-bars"></i>
+        </div>
+    </div>
+    
+</header>
+<section class="banner-section">
+    
+    <div class="banner-container">
+        <div class="banner-track" id="bannerTrack">
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/eetha.webp' %}" id="poster">                
+            </div>
+             <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/ramayana-.jpg' %}" id="poster">                
+            </div>
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/gunmaster.jpg' %}" id="poster">                
+            </div>
+            <div class="banner-slide">
+                <img src="{% static 'Ticketapp/images/Yeh-Prem-Mol-Liya.webp' %}" id="poster">                
+            </div>
+        </div>
+    </div>
+    <div class="banner-dots" id="bannerDots">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+  
+   
+</section>
+
+<div class="moviescontainers">
+    <div class="movie">
+            <img src="{% static 'Ticketapp/images/mystery.jpg' %}"alt="" id="movie2">
+    </div>
+    <div class="movie">
+            <img src="{% static 'Ticketapp/images/pathan.jpg' %}" alt="" id="movie3">
+    </div>
+    <div class="movie">
+           <img src="{% static 'Ticketapp/images/avg3.jpg' %}" alt="movie6">
+    </div>
+    <div class="movie">
+            <img src="{% static 'Ticketapp/images/pan.jpg' %}" alt="" id="movie4">
+    </div>
+    <div class="movie">
+            <img src="{% static 'Ticketapp/images/barbie.jpg' %}" alt="" id="movie5">
+    </div>
+        
+
+</div>
+<!-- <script src="{% static 'Ticketapp/js/script1.js' %}"></script> -->

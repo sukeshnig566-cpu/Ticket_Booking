@@ -1,0 +1,80 @@
+<!-- {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie.title }}</title>
+    <link rel="stylesheet" href="{% static 'Ticketapp/css/movie.css' %}">
+</head>
+<body>
+    <h1>{{ movie.title }}</h1>
+  
+    <img src="{{ movie.poster.url }}" width="250" alt="{{ movie.title }}">
+    <h3>Description</h3>
+    <p>{{ movie.description }}</p>
+    <p>Genre: {{ movie.genre }}</p>
+    <p>Language: {{ movie.language }}</p>
+    <p>Duration: {{ movie.duration }}</p>
+    <h2>Available Shows</h2>
+    {% for show in shows %}
+    <div class="show-card">
+    <h3>{{ show.theatre.name }}</h3>
+    <p>{{ show.theatre.location }}</p>
+    <p>Date: {{ show.show_date }}</p>
+    <p>Time: {{ show.show_time }}</p>
+    <p>Price: {{ show.ticket_price }}</p>
+    <a href="{% url 'select_seats' show.id %}">Book Tickets</a>
+    </div>
+    {% empty %}
+    <p>No shows avaialble currently.</p>
+    {% endfor %}
+</body>
+</html> -->
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie.title }}</title>
+    <link rel="stylesheet" href="{% static 'Ticketapp/css/movie.css' %}">
+</head>
+<body>
+
+    <h1>{{ movie.title }}</h1>
+
+    {% if movie.poster %}
+        <img src="{{ movie.poster.url }}" width="250" alt="{{ movie.title }}">
+    {% else %}
+        <p>No poster available for this movie.</p>
+    {% endif %}
+
+    <h3>Description</h3>
+    <p>{{ movie.description }}</p>
+
+    <p>Genre: {{ movie.genre }}</p>
+    <p>Language: {{ movie.language }}</p>
+    <p>Duration: {{ movie.duration }}</p>
+
+    <h2>Available Shows</h2>
+
+    {% for show in shows %}
+        <div class="show-card">
+            <h3>{{ show.theatre.name }}</h3>
+            <p>{{ show.theatre.location }}</p>
+            <p>Date: {{ show.show_date }}</p>
+            <p>Time: {{ show.show_time }}</p>
+            <p>Price: {{ show.ticket_price }}</p>
+
+            <a href="{% url 'select_seats' show.id %}">Book Tickets</a>
+        </div>
+
+    {% empty %}
+        <p>No shows available currently.</p>
+    {% endfor %}
+
+</body>
+</html>

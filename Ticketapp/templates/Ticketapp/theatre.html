@@ -1,0 +1,15 @@
+<h1>Select Theatre</h1>
+<h2>{{ movie.title }}</h2>
+{% for show in shows %}
+<div class="theatre-card">
+     <h3>{{ show.theatre.name }}</h3>
+     <p>{{ show.theatre.address }}</p>
+     <p>{{ show.show_date }}</p>
+     <p>{{ show.show_time }}</p>
+     <p>Ticke Price : $ {{ show.ticket_price }}</p>
+     <a href="{% url 'select_seats' show_id %}">Select Seats</a>
+
+</div>
+{% empty %}
+<p>No Theatres available</p>
+{% endfor %}
